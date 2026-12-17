@@ -5,6 +5,10 @@ if [ $exit_status -eq 0 ];
 then
   printf "Secrets pulled.\n"
   if [ -f ".secrets" ]; then
+    if [ -f ".mms_secrets" ]; then
+      printf '\n' >> .secrets
+      cat .mms_secrets >> .secrets
+    fi
     export $(grep -v '^#' .secrets | xargs -d '\n')
   fi
   exec zsh

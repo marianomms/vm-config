@@ -11,7 +11,7 @@ export RUBY_CONFIGURE_OPTS="--enable-yjit"
 # Default configuration for less to avoid pages in different pages
 export LESS="-F -R -X $LESS"
 
-alias grep='grep --color=auto'
+alias grep='grep -i --color=auto'
 alias clear_vim='rm -f ~/.vim/tmp/*'
 alias clear_history='omz_history -c && rm -f "$HOME/Library/Group Containers/2BBY89MBSN.dev.warp/Library/Application Support/dev.warp.Warp-Stable/warp.sqlite"'
 
