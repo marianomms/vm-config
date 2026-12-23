@@ -9,7 +9,7 @@ then
       printf '\n' >> .secrets
       cat .mms_secrets >> .secrets
     fi
-    export $(grep -v '^#' .secrets | xargs -d '\n')
+    sed -i '' '/^#/d' .secrets || exit $?
   fi
   exec zsh
 else
